@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicado Oficial | TI</title>
+    <!-- Importando fuentes elegantes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos base premium */
+        :root {
+            --bg-color: #050505;
+            --text-main: #f4f4f5;
+            --accent: #ff3366;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Contenedores de cada "pantalla" al hacer scroll */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Tipografía elegante */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        h1 span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 600px;
+            color: #a1a1aa;
+            font-weight: 300;
+        }
+
+        .tech-badge {
+            background-color: rgba(255, 51, 102, 0.1);
+            color: var(--accent);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* 
+         * LA MAGIA DE LA ANIMACIÓN (Estilo Awwwards/Video)
+         * Inicialmente los elementos están ocultos, más abajo y ligeramente desenfocados
+         */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+            filter: blur(5px);
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Cuando el JavaScript detecta que el elemento está en pantalla, aplica esta clase */
+        .reveal-element.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* Pequeña animación flotante para indicar que debe bajar */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            animation: bounce 2s infinite;
+            opacity: 0.5;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sección 1: El recibimiento -->
+    <div class="section">
+        <div class="reveal-element">
+            <div class="tech-badge">Acceso Concedido</div>
+            <h1>Bienvenida, <span>Yanny</span></h1>
+            <p>El sistema ha inicializado correctamente tu jornada.</p>
+        </div>
+        <div class="scroll-indicator">DESLIZA HACIA ABAJO ↓</div>
+    </div>
+
+    <!-- Sección 2: El mensaje corporativo romántico -->
+    <div class="section">
+        <div class="reveal-element">
+            <div class="tech-badge">Proyecto 01</div>
+            <h1>Objetivo <span>Principal</span></h1>
+            <p>Desearte un feliz día. Que todo lo que hagas hoy, sea por absoluto amor a aquello que realmente te hace sentir bien.</p>
+        </div>
+    </div>
+
+    <!-- Sección 3: La firma y cierre visual -->
+    <div class="section">
+        <div class="reveal-element" style="transition-delay: 0.2s;">
+            <h1>Fin del <span>Comunicado</span></h1>
+            <p>Ejecutado con éxito por el Departamento de Tecnología e Innovación TI.</p>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de Javascript para replicar el efecto "Scroll Reveal" del video
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // Seleccionamos todos los elementos que queremos animar
+            const elementsToReveal = document.querySelectorAll('.reveal-element');
+
+            // Configuramos el "Observador" (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2 // Se activa cuando el 20% del elemento es visible en pantalla
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Añade la clase que hace que el elemento flote hacia su lugar
+                        entry.target.classList.add('visible');
+                        // Dejamos de observar el elemento para que la animación solo ocurra una vez
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Le decimos al observador que vigile cada elemento
+            elementsToReveal.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
